@@ -1,0 +1,21 @@
+services:
+  netbird-technitium-sync:
+    build: .
+    container_name: netbird-technitium-sync
+    environment:
+      NETBIRD_API: "https://api.netbird.io"
+      NETBIRD_TOKEN: "${NETBIRD_TOKEN}"
+      TECHNITIUM_API: "http://technitium:5380"
+      TECHNITIUM_TOKEN: "${TECHNITIUM_TOKEN}"
+      ZONE: "nb.lan"
+      TTL: "300"
+      INTERVAL: "5m"
+      RUN_ONCE: "false"
+      ONLY_CONNECTED: "false"
+      CREATE_ZONE: "true"
+      CLUSTER_CATALOG_ZONE: "auto"
+      ATTACH_EXISTING_ZONE_TO_CLUSTER_CATALOG: "true"
+      INCLUDE_PEER_NAME: "true"
+      INCLUDE_HOSTNAME: "false"
+      INCLUDE_EXTRA_DNS_LABELS: "true"
+    restart: unless-stopped
